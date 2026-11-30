@@ -54,6 +54,10 @@ def change_kind(sid: str, meta: dict) -> str:
         return "bps"
     pg = meta.get("peer_group", "")
     if pg in BPS_PEER_GROUPS:
+        # б.т. имат смисъл само за величини в проценти; серия в групата, която не е ставка
+        # (баланс на отговорите, седмици), се мени с абсолютна делта (ПРОЛЕТР10, 30.11.2026)
+        if meta.get("is_rate") is False:
+            return "absolute"
         return "bps"
     if pg in ABS_PEER_GROUPS:
         return "absolute"
