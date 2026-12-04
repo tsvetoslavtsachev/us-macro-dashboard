@@ -2,21 +2,21 @@
   "manufacturing_pmi": {
     "indicator": "manufacturing_pmi",
     "current": {
-      "url_fetched": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/october/",
-      "last_fetched": "2026-11-27T23:46:12.302960",
-      "month": "October 2026",
-      "headline": 55.5,
+      "url_fetched": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/november/",
+      "last_fetched": "2026-12-04T22:48:28.628699",
+      "month": "November 2026",
+      "headline": 55.4,
       "subindices": {
-        "Backlog of Orders": 54.6,
-        "Employment": 52.4,
-        "Inventories": 51.4,
-        "Customers' Inventories": 41.6,
-        "Imports": 52.9,
-        "Supplier Deliveries": 59.1,
-        "Prices": 75.2,
-        "Production": 59.0,
-        "New Orders": 55.5,
-        "New Export Orders": 51.2
+        "Backlog of Orders": 53.6,
+        "Employment": 54.2,
+        "Inventories": 51.0,
+        "Customers' Inventories": 42.6,
+        "Imports": 55.4,
+        "Supplier Deliveries": 60.2,
+        "Prices": 70.2,
+        "Production": 54.8,
+        "New Orders": 56.9,
+        "New Export Orders": 52.5
       },
       "parse_quality": "ok",
       "missing_subindices": []
@@ -963,7 +963,8 @@
       "2026-07-01": 55.6,
       "2026-08-01": 54.6,
       "2026-09-01": 54.5,
-      "2026-10-01": 55.5
+      "2026-10-01": 55.5,
+      "2026-11-01": 55.4
     },
     "history_source": "bloomberg_csv",
     "history_imported": "2026-05-19T23:13:19.922380"
@@ -971,21 +972,21 @@
   "services_pmi": {
     "indicator": "services_pmi",
     "current": {
-      "url_fetched": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/october/",
-      "last_fetched": "2026-11-27T23:46:13.211292",
-      "month": "October 2026",
-      "headline": 54.5,
+      "url_fetched": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/november/",
+      "last_fetched": "2026-12-04T22:48:29.307978",
+      "month": "November 2026",
+      "headline": 55.8,
       "subindices": {
-        "New Orders": 55.9,
-        "Supplier Deliveries": 56.7,
-        "Inventories": 55.4,
-        "Prices": 73.0,
-        "Backlog of Orders": 58.0,
-        "New Export Orders": 55.2,
-        "Employment": 51.4,
-        "Business Activity": 53.8,
-        "Imports": 54.2,
-        "Inventory Sentiment": 52.1
+        "New Orders": 61.9,
+        "Supplier Deliveries": 52.9,
+        "Inventories": 58.9,
+        "Prices": 68.5,
+        "Backlog of Orders": 50.5,
+        "New Export Orders": 56.1,
+        "Employment": 48.9,
+        "Business Activity": 59.4,
+        "Imports": 51.1,
+        "Inventory Sentiment": 53.8
       },
       "parse_quality": "ok",
       "missing_subindices": []
@@ -1341,7 +1342,8 @@
       "2026-06-01": 54.1,
       "2026-07-01": 54.1,
       "2026-08-01": 55.4,
-      "2026-10-01": 54.5
+      "2026-10-01": 54.5,
+      "2026-11-01": 55.8
     },
     "history_source": "bloomberg_csv",
     "history_imported": "2026-05-19T23:13:23.352969"

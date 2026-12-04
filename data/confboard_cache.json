@@ -3,7 +3,7 @@
     "indicator": "cb_lei",
     "current": {
       "url_fetched": "https://www.conference-board.org/topics/us-leading-indicators",
-      "last_fetched": "2026-11-27T23:46:13.998917",
+      "last_fetched": "2026-12-04T22:48:29.961826",
       "month": "October 2026",
       "headline": 99.3,
       "mom_change": 0.3,
@@ -833,7 +833,7 @@
     "indicator": "cb_cci",
     "current": {
       "url_fetched": "https://www.conference-board.org/topics/consumer-confidence",
-      "last_fetched": "2026-11-27T23:46:14.410006",
+      "last_fetched": "2026-12-04T22:48:30.265252",
       "month": "November 2026",
       "headline": 103.3,
       "mom_change": 11.4,
