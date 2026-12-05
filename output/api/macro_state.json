@@ -1,7 +1,7 @@
 {
   "region": "US",
   "as_of_date": "2026-12-05",
-  "generated_at": "2026-12-05T06:02:22.185490Z",
+  "generated_at": "2026-12-05T10:42:02.077826Z",
   "executive_summary": {
     "regime_key": "transition",
     "regime_label_bg": "Преходно / смесено",
@@ -13,7 +13,7 @@
       "Активни двойки: Inflation anchoring=a_up_b_down; Credit × Policy=a_down_b_up; model_vs_market=a_up_b_down"
     ],
     "primary_driver": "none",
-    "regime_confidence": "indicated",
+    "regime_confidence": "confirmed",
     "stale_excluded_count": 3,
     "stale_excluded_keys": [
       "MBA_PURCHASE_IDX",
