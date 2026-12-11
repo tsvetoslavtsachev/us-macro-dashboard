@@ -432,6 +432,18 @@ def build_series_data(snapshot: dict, today: date, years: int = 7) -> dict:
         latest_val = float(display_filtered.iloc[-1])
         latest_date = str(display_filtered.index[-1].date())
 
+        # ДАННИ1 (11.12.2026): темп по календар; когато за най-новия месец базата
+        # (същият месец преди година) липсва, темпът е празен и latest остава на
+        # последния честен месец. Белязваме го изрично, за да не изглежда като забравен.
+        base_missing = None
+        if is_rate_transform:
+            raw_tip = filtered.index[-1]
+            if raw_tip > display_filtered.index[-1]:
+                base_missing = {
+                    "date": str(raw_tip.date()),
+                    "reason": "базата за сравнение липсва (няма отчет за същия период назад); темпът не се смята",
+                }
+
         # yoy_change: за series които вече са трансформирани (YoY/QoQ), полето
         # е излишно — стойността сама по себе си е процентна промяна.
         if is_rate_transform:
@@ -481,6 +493,7 @@ def build_series_data(snapshot: dict, today: date, years: int = 7) -> dict:
                 "stale": stale,
                 "periods_behind": periods_behind,
                 "value": _clean(latest_val),
+                "base_missing": base_missing,
                 "yoy_change": _clean(yoy_val),
                 "percentile": _clean(score_data.get("percentile")),
                 "percentile_window": score_data.get("percentile_window"),

@@ -41,7 +41,7 @@ from core.display import (
     fmt_change,
     fmt_value,
 )
-from core.primitives import _infer_yoy_periods
+from core.primitives import _infer_yoy_periods, calendar_pct_change
 from analysis.health import lens_health
 from sources.funding_radar_adapter import (
     FUNDING_LAMP_LABELS,
@@ -214,7 +214,8 @@ def _yoy_pct(series: Optional[pd.Series], periods: Optional[int] = None) -> Opti
     if len(s) <= periods:
         return None
     # Zero-base guard: база през 0 → pct_change ±inf → NaN (existing isna клон го хваща).
-    pct = (s.pct_change(periods=periods) * 100).replace([np.inf, -np.inf], np.nan)
+    # По календар (ДАННИ1): липсващ месец-база (CPI 10.2025) → None, не съседният месец.
+    pct = calendar_pct_change(s, periods)
     last = pct.iloc[-1]
     if pd.isna(last):
         return None
@@ -236,7 +237,11 @@ def _annualized_change(series: Optional[pd.Series], periods: int = 3) -> Optiona
     s = series.dropna()
     if len(s) <= periods:
         return None
-    cumulative = s.iloc[-1] / s.iloc[-1 - periods] - 1
+    # По календар (ДАННИ1): базата е същият период `periods` назад; липсва ли → None.
+    base = calendar_pct_change(s, periods).iloc[-1]
+    if pd.isna(base):
+        return None
+    cumulative = base / 100.0
     # Infer how many periods per year
     inferred = _infer_yoy_periods(s)
     if inferred <= 0:

@@ -78,12 +78,16 @@ def compute_change(series: pd.Series, kind: str, periods: int) -> pd.Series:
     s = series.dropna()
     if s.empty or periods <= 0:
         return pd.Series(dtype=float, index=series.index)
+    # Базата е СЪЩИЯТ календарен период назад (ДАННИ1): липсващ месец → NaN,
+    # не съседният (позиционното броене прескачаше дупката на CPI 10.2025).
+    from core.primitives import calendar_base
+    base = calendar_base(s, periods)
     if kind == "percent":
-        return s.pct_change(periods=periods) * 100
+        return (s / base - 1.0) * 100
     if kind == "bps":
-        return s.diff(periods=periods) * 100
+        return (s - base) * 100
     # absolute
-    return s.diff(periods=periods)
+    return s - base
 
 
 # ============================================================

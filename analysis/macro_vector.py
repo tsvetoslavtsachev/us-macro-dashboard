@@ -142,7 +142,10 @@ def _to_month_end(s: pd.Series) -> pd.Series:
 def _yoy_pct(s: pd.Series) -> pd.Series:
     """12-month % change на monthly серия."""
     # Zero-base guard: стойност отпреди 12м = 0 → деление → ±inf → NaN.
-    return ((s / s.shift(12) - 1.0) * 100.0).replace([np.inf, -np.inf], np.nan)
+    # По календар (ДАННИ1): _to_month_end маха празните месеци, затова shift(12) по
+    # редове прескачаше липсващия октомври 2025 и даваше 13-месечна промяна.
+    from core.primitives import calendar_pct_change
+    return calendar_pct_change(s, 12)
 
 
 def _compute_sahm_rule(unrate_monthly: pd.Series) -> pd.Series:

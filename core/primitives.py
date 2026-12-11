@@ -77,11 +77,51 @@ def acceleration(series: pd.Series, periods: int) -> pd.Series:
     return mom.diff(periods=periods)
 
 
+_CALENDAR_PERIOD = {12: "M", 4: "Q", 1: "Y"}  # периоди в годината → календарен период
+
+
+def calendar_base(series: pd.Series, periods: int) -> pd.Series:
+    """Базата за промяна спрямо `periods` периода назад, ПО КАЛЕНДАР (ДАННИ1, 11.12.2026).
+
+    Месечни/тримесечни/годишни серии: базата е стойността за СЪЩИЯ календарен период
+    `periods` стъпки назад; ако тази точка липсва, базата е NaN (промяната е празна).
+    Позиционното броене (`dropna().pct_change(12)`) прескачаше дупката: за октомври 2025
+    CPI няма отчет (спирането), FRED я дава празна, и всяко „годишно“ от 11.2025 до
+    10.2026 излизаше 13-месечно (CPILFESL 10.2026: 339.9/330.418 = 2,87%, база септември).
+
+    Дневни/седмични серии (няма точен календарен период): позиционно, както досега.
+    """
+    s = series.dropna()
+    if s.empty or periods <= 0:
+        return pd.Series(dtype=float, index=s.index)
+    idx = s.index
+    if not isinstance(idx, pd.DatetimeIndex):
+        return s.shift(periods)
+    ppy = _infer_yoy_periods(s)
+    code = _CALENDAR_PERIOD.get(ppy)
+    if code is None:
+        return s.shift(periods)
+    per = idx.to_period(code)
+    if per.has_duplicates:  # два записа в един период → не гадаем, позиционно
+        return s.shift(periods)
+    lookup = pd.Series(s.values, index=per)
+    base = lookup.reindex(per - periods)
+    return pd.Series(base.values, index=idx, dtype=float)
+
+
+def calendar_pct_change(series: pd.Series, periods: int) -> pd.Series:
+    """% промяна спрямо календарната база (виж calendar_base); NaN, щом базата липсва."""
+    s = series.dropna()
+    base = calendar_base(s, periods)
+    return ((s / base - 1.0) * 100).replace([np.inf, -np.inf], np.nan)
+
+
 def yoy_pct(series: pd.Series) -> pd.Series:
     """Year-over-year процентна промяна.
 
     Автоматично определя frequency (monthly=12, weekly=52, daily=252).
-    За custom периоди използвай pct_change директно.
+    Месечните/тримесечните се сравняват със СЪЩИЯ период преди година (по календар);
+    липсваща база дава NaN, никога съседния месец (ДАННИ1).
     """
     s = series.dropna()
     if s.empty:
@@ -90,12 +130,12 @@ def yoy_pct(series: pd.Series) -> pd.Series:
     # Zero/near-zero база guard: при база минаваща през 0 (ratio/спред/нетна позиция)
     # pct_change → ±inf (фалшив екстремум). Заменяме с NaN (легитимно "недефинирано").
     # Безвредно за нивата-индекси днес; образец EA_TOT_MONTHLY (briefing_context).
-    return (s.pct_change(periods=freq_periods) * 100).replace([np.inf, -np.inf], np.nan)
+    return calendar_pct_change(s, freq_periods)
 
 
 def mom_pct(series: pd.Series) -> pd.Series:
-    """Month-over-month процентна промяна."""
-    return (series.dropna().pct_change(periods=1) * 100).replace([np.inf, -np.inf], np.nan)
+    """Month-over-month процентна промяна (по календар: липсващ предишен месец → NaN)."""
+    return calendar_pct_change(series, 1)
 
 
 def rolling_mean(series: pd.Series, window: int) -> pd.Series:
@@ -154,7 +194,7 @@ def apply_transform(series: pd.Series, transform: str) -> pd.Series:
         # Frequency-aware: тримесечно=1 период, месечно=3 (1 тримесечие). Гаси бъга
         # където pct_change(3) върху тримесечна серия даваше 3-тримесечна промяна.
         qp = max(1, _infer_yoy_periods(s) // 4)
-        return (s.pct_change(periods=qp) * 100).replace([np.inf, -np.inf], np.nan)
+        return calendar_pct_change(s, qp)
     if transform == "first_diff":
         return first_diff(s)
     if transform == "z_score":
