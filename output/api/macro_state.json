@@ -1,15 +1,15 @@
 {
   "region": "US",
-  "as_of_date": "2026-12-19",
-  "generated_at": "2026-12-19T08:45:30.442831Z",
+  "as_of_date": "2026-12-26",
+  "generated_at": "2026-12-26T06:02:41.529977Z",
   "executive_summary": {
     "regime_key": "transition",
     "regime_label_bg": "Преходно / смесено",
     "css_class": "regime-trans",
-    "narrative": "Сигналите са в преход — няма доминираща конфигурация. Следващите 2-3 релиза ще ориентират посоката. Най-отклонена леща: Инфлация и цени — breadth 60% (смесено), 2 аномалии, 1 нови екстремума. За наблюдение следващия релиз: LABOR_SHARE_NBS, ICSA (нови 5-годишни екстремуми).",
+    "narrative": "Сигналите са в преход — няма доминираща конфигурация. Следващите 2-3 релиза ще ориентират посоката. Най-отклонена леща: Инфлация и цени — breadth 60% (смесено), 2 аномалии, 1 нови екстремума. За наблюдение следващия релиз: LABOR_SHARE_NBS, ICSA, IC4WSA (нови 5-годишни екстремуми).",
     "supporting_signals": [
       "Най-силна аномалия: BOPGSTB z=-2.95",
-      "2 нови екстремуми в top-6 (lookback 5г.)",
+      "3 нови екстремуми в top-6 (lookback 5г.)",
       "Активни двойки: Inflation anchoring=a_up_b_down; Credit × Policy=a_down_b_up; model_vs_market=both_down"
     ],
     "primary_driver": "none",
@@ -30,13 +30,27 @@
   },
   "lenses": {
     "labor": {
-      "score": 45.7,
-      "health_z": -0.172,
+      "score": 46.0,
+      "health_z": -0.159,
       "direction": "mixed",
       "breadth_pct": 44.4,
-      "anomalies_count": 2,
-      "new_extreme_count": 2,
+      "anomalies_count": 3,
+      "new_extreme_count": 3,
       "intra_divergences": [
+        {
+          "lens": "labor",
+          "group_a": "claims",
+          "group_b": "wage_dynamics",
+          "breadth_a": 0.0,
+          "breadth_b": 1.0,
+          "diff": -1.0,
+          "interpretation": "wage_dynamics е по-силна (100%) отколкото claims (0%) — разминаване +100%.",
+          "name_bg": "claims vs wage_dynamics",
+          "pair_id": "labor__claims__vs__wage_dynamics",
+          "slot_a_label": "claims",
+          "slot_b_label": "wage_dynamics",
+          "state": "a_down_b_up"
+        },
         {
           "lens": "labor",
           "group_a": "hours",
@@ -49,6 +63,20 @@
           "pair_id": "labor__hours__vs__wage_dynamics",
           "slot_a_label": "hours",
           "slot_b_label": "wage_dynamics",
+          "state": "a_down_b_up"
+        },
+        {
+          "lens": "labor",
+          "group_a": "claims",
+          "group_b": "sectoral_employment",
+          "breadth_a": 0.0,
+          "breadth_b": 0.857,
+          "diff": -0.857,
+          "interpretation": "sectoral_employment е по-силна (86%) отколкото claims (0%) — разминаване +86%.",
+          "name_bg": "claims vs sectoral_employment",
+          "pair_id": "labor__claims__vs__sectoral_employment",
+          "slot_a_label": "claims",
+          "slot_b_label": "sectoral_employment",
           "state": "a_down_b_up"
         },
         {
@@ -82,6 +110,20 @@
         {
           "lens": "labor",
           "group_a": "ai_exposure",
+          "group_b": "claims",
+          "breadth_a": 0.667,
+          "breadth_b": 0.0,
+          "diff": 0.667,
+          "interpretation": "ai_exposure е по-силна (67%) отколкото claims (0%) — разминаване +67%.",
+          "name_bg": "ai_exposure vs claims",
+          "pair_id": "labor__ai_exposure__vs__claims",
+          "slot_a_label": "ai_exposure",
+          "slot_b_label": "claims",
+          "state": "a_up_b_down"
+        },
+        {
+          "lens": "labor",
+          "group_a": "ai_exposure",
           "group_b": "hours",
           "breadth_a": 0.667,
           "breadth_b": 0.0,
@@ -92,20 +134,6 @@
           "slot_a_label": "ai_exposure",
           "slot_b_label": "hours",
           "state": "a_up_b_down"
-        },
-        {
-          "lens": "labor",
-          "group_a": "claims",
-          "group_b": "wage_dynamics",
-          "breadth_a": 0.333,
-          "breadth_b": 1.0,
-          "diff": -0.667,
-          "interpretation": "wage_dynamics е по-силна (100%) отколкото claims (33%) — разминаване +67%.",
-          "name_bg": "claims vs wage_dynamics",
-          "pair_id": "labor__claims__vs__wage_dynamics",
-          "slot_a_label": "claims",
-          "slot_b_label": "wage_dynamics",
-          "state": "a_down_b_up"
         },
         {
           "lens": "labor",
@@ -137,20 +165,6 @@
         },
         {
           "lens": "labor",
-          "group_a": "claims",
-          "group_b": "sectoral_employment",
-          "breadth_a": 0.333,
-          "breadth_b": 0.857,
-          "diff": -0.524,
-          "interpretation": "sectoral_employment е по-силна (86%) отколкото claims (33%) — разминаване +52%.",
-          "name_bg": "claims vs sectoral_employment",
-          "pair_id": "labor__claims__vs__sectoral_employment",
-          "slot_a_label": "claims",
-          "slot_b_label": "sectoral_employment",
-          "state": "a_down_b_up"
-        },
-        {
-          "lens": "labor",
           "group_a": "flow",
           "group_b": "sectoral_employment",
           "breadth_a": 0.333,
@@ -161,6 +175,20 @@
           "pair_id": "labor__flow__vs__sectoral_employment",
           "slot_a_label": "flow",
           "slot_b_label": "sectoral_employment",
+          "state": "a_down_b_up"
+        },
+        {
+          "lens": "labor",
+          "group_a": "claims",
+          "group_b": "labor_share",
+          "breadth_a": 0.0,
+          "breadth_b": 0.5,
+          "diff": -0.5,
+          "interpretation": "labor_share е по-силна (50%) отколкото claims (0%) — разминаване +50%.",
+          "name_bg": "claims vs labor_share",
+          "pair_id": "labor__claims__vs__labor_share",
+          "slot_a_label": "claims",
+          "slot_b_label": "labor_share",
           "state": "a_down_b_up"
         },
         {
@@ -208,27 +236,13 @@
       ]
     },
     "growth": {
-      "score": 43.9,
-      "health_z": -0.246,
+      "score": 43.3,
+      "health_z": -0.269,
       "direction": "mixed",
       "breadth_pct": 31.8,
       "anomalies_count": 1,
       "new_extreme_count": 0,
       "intra_divergences": [
-        {
-          "lens": "growth",
-          "group_a": "business_sentiment",
-          "group_b": "consumer_sentiment",
-          "breadth_a": 0.0,
-          "breadth_b": 1.0,
-          "diff": -1.0,
-          "interpretation": "consumer_sentiment е по-силна (100%) отколкото business_sentiment (0%) — разминаване +100%.",
-          "name_bg": "business_sentiment vs consumer_sentiment",
-          "pair_id": "growth__business_sentiment__vs__consumer_sentiment",
-          "slot_a_label": "business_sentiment",
-          "slot_b_label": "consumer_sentiment",
-          "state": "a_down_b_up"
-        },
         {
           "lens": "growth",
           "group_a": "business_sentiment",
@@ -242,20 +256,6 @@
           "slot_a_label": "business_sentiment",
           "slot_b_label": "sectoral_employment",
           "state": "a_down_b_up"
-        },
-        {
-          "lens": "growth",
-          "group_a": "consumer_sentiment",
-          "group_b": "housing_supply",
-          "breadth_a": 1.0,
-          "breadth_b": 0.25,
-          "diff": 0.75,
-          "interpretation": "consumer_sentiment е по-силна (100%) отколкото housing_supply (25%) — разминаване +75%.",
-          "name_bg": "consumer_sentiment vs housing_supply",
-          "pair_id": "growth__consumer_sentiment__vs__housing_supply",
-          "slot_a_label": "consumer_sentiment",
-          "slot_b_label": "housing_supply",
-          "state": "a_up_b_down"
         },
         {
           "lens": "growth",
@@ -273,17 +273,17 @@
         },
         {
           "lens": "growth",
-          "group_a": "consumer_sentiment",
-          "group_b": "hard_activity",
-          "breadth_a": 1.0,
-          "breadth_b": 0.4,
-          "diff": 0.6,
-          "interpretation": "consumer_sentiment е по-силна (100%) отколкото hard_activity (40%) — разминаване +60%.",
-          "name_bg": "consumer_sentiment vs hard_activity",
-          "pair_id": "growth__consumer_sentiment__vs__hard_activity",
-          "slot_a_label": "consumer_sentiment",
-          "slot_b_label": "hard_activity",
-          "state": "a_up_b_down"
+          "group_a": "business_sentiment",
+          "group_b": "consumer_sentiment",
+          "breadth_a": 0.0,
+          "breadth_b": 0.667,
+          "diff": -0.667,
+          "interpretation": "consumer_sentiment е по-силна (67%) отколкото business_sentiment (0%) — разминаване +67%.",
+          "name_bg": "business_sentiment vs consumer_sentiment",
+          "pair_id": "growth__business_sentiment__vs__consumer_sentiment",
+          "slot_a_label": "business_sentiment",
+          "slot_b_label": "consumer_sentiment",
+          "state": "a_down_b_up"
         },
         {
           "lens": "growth",
@@ -315,20 +315,6 @@
         },
         {
           "lens": "growth",
-          "group_a": "consumer_sentiment",
-          "group_b": "diffusion_indices",
-          "breadth_a": 1.0,
-          "breadth_b": 0.5,
-          "diff": 0.5,
-          "interpretation": "consumer_sentiment е по-силна (100%) отколкото diffusion_indices (50%) — разминаване +50%.",
-          "name_bg": "consumer_sentiment vs diffusion_indices",
-          "pair_id": "growth__consumer_sentiment__vs__diffusion_indices",
-          "slot_a_label": "consumer_sentiment",
-          "slot_b_label": "diffusion_indices",
-          "state": "a_up_b_down"
-        },
-        {
-          "lens": "growth",
           "group_a": "diffusion_indices",
           "group_b": "sectoral_employment",
           "breadth_a": 0.5,
@@ -340,6 +326,20 @@
           "slot_a_label": "diffusion_indices",
           "slot_b_label": "sectoral_employment",
           "state": "a_down_b_up"
+        },
+        {
+          "lens": "growth",
+          "group_a": "consumer_sentiment",
+          "group_b": "housing_supply",
+          "breadth_a": 0.667,
+          "breadth_b": 0.25,
+          "diff": 0.417,
+          "interpretation": "consumer_sentiment е по-силна (67%) отколкото housing_supply (25%) — разминаване +42%.",
+          "name_bg": "consumer_sentiment vs housing_supply",
+          "pair_id": "growth__consumer_sentiment__vs__housing_supply",
+          "slot_a_label": "consumer_sentiment",
+          "slot_b_label": "housing_supply",
+          "state": "a_up_b_down"
         },
         {
           "lens": "growth",
@@ -358,10 +358,10 @@
       ]
     },
     "inflation": {
-      "score": 41.6,
-      "health_z": -0.339,
+      "score": 41.2,
+      "health_z": -0.356,
       "direction": "mixed",
-      "breadth_pct": 38.9,
+      "breadth_pct": 33.3,
       "anomalies_count": 2,
       "new_extreme_count": 1,
       "intra_divergences": [
@@ -481,21 +481,49 @@
       "score_caveat": "Здравето на инфлацията е спрямо последното десетилетие (вкл. суржа 2021-23), не спрямо целта 2%. Score ~50 при ~3% core CPI е артефакт на разширения 10г scale, не сигнал за здраве."
     },
     "liquidity": {
-      "score": 34.3,
-      "health_z": -0.65,
+      "score": 36.4,
+      "health_z": -0.557,
       "direction": "contracting",
       "breadth_pct": 26.3,
-      "anomalies_count": 1,
+      "anomalies_count": 0,
       "new_extreme_count": 0,
       "intra_divergences": [
         {
           "lens": "liquidity",
           "group_a": "credit_spreads",
+          "group_b": "policy_rates",
+          "breadth_a": 0.0,
+          "breadth_b": 0.833,
+          "diff": -0.833,
+          "interpretation": "policy_rates е по-силна (83%) отколкото credit_spreads (0%) — разминаване +83%.",
+          "name_bg": "credit_spreads vs policy_rates",
+          "pair_id": "liquidity__credit_spreads__vs__policy_rates",
+          "slot_a_label": "credit_spreads",
+          "slot_b_label": "policy_rates",
+          "state": "a_down_b_up"
+        },
+        {
+          "lens": "liquidity",
+          "group_a": "financial_conditions",
+          "group_b": "policy_rates",
+          "breadth_a": 0.0,
+          "breadth_b": 0.833,
+          "diff": -0.833,
+          "interpretation": "policy_rates е по-силна (83%) отколкото financial_conditions (0%) — разминаване +83%.",
+          "name_bg": "financial_conditions vs policy_rates",
+          "pair_id": "liquidity__financial_conditions__vs__policy_rates",
+          "slot_a_label": "financial_conditions",
+          "slot_b_label": "policy_rates",
+          "state": "a_down_b_up"
+        },
+        {
+          "lens": "liquidity",
+          "group_a": "credit_spreads",
           "group_b": "money_supply",
           "breadth_a": 0.0,
-          "breadth_b": 1.0,
-          "diff": -1.0,
-          "interpretation": "money_supply е по-силна (100%) отколкото credit_spreads (0%) — разминаване +100%.",
+          "breadth_b": 0.667,
+          "diff": -0.667,
+          "interpretation": "money_supply е по-силна (67%) отколкото credit_spreads (0%) — разминаване +67%.",
           "name_bg": "credit_spreads vs money_supply",
           "pair_id": "liquidity__credit_spreads__vs__money_supply",
           "slot_a_label": "credit_spreads",
@@ -504,16 +532,16 @@
         },
         {
           "lens": "liquidity",
-          "group_a": "credit_spreads",
-          "group_b": "policy_rates",
+          "group_a": "financial_conditions",
+          "group_b": "money_supply",
           "breadth_a": 0.0,
           "breadth_b": 0.667,
           "diff": -0.667,
-          "interpretation": "policy_rates е по-силна (67%) отколкото credit_spreads (0%) — разминаване +67%.",
-          "name_bg": "credit_spreads vs policy_rates",
-          "pair_id": "liquidity__credit_spreads__vs__policy_rates",
-          "slot_a_label": "credit_spreads",
-          "slot_b_label": "policy_rates",
+          "interpretation": "money_supply е по-силна (67%) отколкото financial_conditions (0%) — разминаване +67%.",
+          "name_bg": "financial_conditions vs money_supply",
+          "pair_id": "liquidity__financial_conditions__vs__money_supply",
+          "slot_a_label": "financial_conditions",
+          "slot_b_label": "money_supply",
           "state": "a_down_b_up"
         },
         {
@@ -533,30 +561,16 @@
         {
           "lens": "liquidity",
           "group_a": "banking_credit",
-          "group_b": "money_supply",
-          "breadth_a": 0.5,
-          "breadth_b": 1.0,
-          "diff": -0.5,
-          "interpretation": "money_supply е по-силна (100%) отколкото banking_credit (50%) — разминаване +50%.",
-          "name_bg": "banking_credit vs money_supply",
-          "pair_id": "liquidity__banking_credit__vs__money_supply",
-          "slot_a_label": "banking_credit",
-          "slot_b_label": "money_supply",
-          "state": "a_down_b_up"
-        },
-        {
-          "lens": "liquidity",
-          "group_a": "credit_spreads",
           "group_b": "financial_conditions",
-          "breadth_a": 0.0,
-          "breadth_b": 0.5,
-          "diff": -0.5,
-          "interpretation": "financial_conditions е по-силна (50%) отколкото credit_spreads (0%) — разминаване +50%.",
-          "name_bg": "credit_spreads vs financial_conditions",
-          "pair_id": "liquidity__credit_spreads__vs__financial_conditions",
-          "slot_a_label": "credit_spreads",
+          "breadth_a": 0.5,
+          "breadth_b": 0.0,
+          "diff": 0.5,
+          "interpretation": "banking_credit е по-силна (50%) отколкото financial_conditions (0%) — разминаване +50%.",
+          "name_bg": "banking_credit vs financial_conditions",
+          "pair_id": "liquidity__banking_credit__vs__financial_conditions",
+          "slot_a_label": "banking_credit",
           "slot_b_label": "financial_conditions",
-          "state": "a_down_b_up"
+          "state": "a_up_b_down"
         },
         {
           "lens": "liquidity",
@@ -575,36 +589,22 @@
         {
           "lens": "liquidity",
           "group_a": "financial_conditions",
-          "group_b": "money_supply",
-          "breadth_a": 0.5,
-          "breadth_b": 1.0,
-          "diff": -0.5,
-          "interpretation": "money_supply е по-силна (100%) отколкото financial_conditions (50%) — разминаване +50%.",
-          "name_bg": "financial_conditions vs money_supply",
-          "pair_id": "liquidity__financial_conditions__vs__money_supply",
-          "slot_a_label": "financial_conditions",
-          "slot_b_label": "money_supply",
-          "state": "a_down_b_up"
-        },
-        {
-          "lens": "liquidity",
-          "group_a": "money_supply",
           "group_b": "term_structure",
-          "breadth_a": 1.0,
+          "breadth_a": 0.0,
           "breadth_b": 0.5,
-          "diff": 0.5,
-          "interpretation": "money_supply е по-силна (100%) отколкото term_structure (50%) — разминаване +50%.",
-          "name_bg": "money_supply vs term_structure",
-          "pair_id": "liquidity__money_supply__vs__term_structure",
-          "slot_a_label": "money_supply",
+          "diff": -0.5,
+          "interpretation": "term_structure е по-силна (50%) отколкото financial_conditions (0%) — разминаване +50%.",
+          "name_bg": "financial_conditions vs term_structure",
+          "pair_id": "liquidity__financial_conditions__vs__term_structure",
+          "slot_a_label": "financial_conditions",
           "slot_b_label": "term_structure",
-          "state": "a_up_b_down"
+          "state": "a_down_b_up"
         }
       ]
     },
     "external": {
-      "score": 18.2,
-      "health_z": -1.502,
+      "score": 18.0,
+      "health_z": -1.516,
       "direction": "contracting",
       "breadth_pct": 0.0,
       "anomalies_count": 0,
@@ -661,21 +661,6 @@
       "narrative_hint": "BLS productivity data. Cyclical fluctuations, но структурният trend е низходящ."
     },
     {
-      "series_id": "HY_OAS",
-      "name_bg": "High Yield спред (HY OAS)",
-      "lens": [
-        "liquidity"
-      ],
-      "peer_group": "credit_spreads",
-      "z_score": 2.216,
-      "direction": "up",
-      "current_value": 3.71,
-      "last_date": "2026-12-17",
-      "is_new_extreme": false,
-      "new_extreme_direction": null,
-      "narrative_hint": "Risk premium на junk bonds. Spikes предхождат equity volatility и рецесионен стрес. < 300 bps = risk-on; > 800 bps = distress."
-    },
-    {
       "series_id": "ICSA",
       "name_bg": "Нови молби за помощи (седмично)",
       "lens": [
@@ -685,10 +670,25 @@
       "z_score": -2.148,
       "direction": "down",
       "current_value": 181000.0,
-      "last_date": "2026-12-12",
+      "last_date": "2026-12-19",
       "is_new_extreme": true,
       "new_extreme_direction": "min",
       "narrative_hint": "Високочестотен early-warning сигнал. Шумни weekly data — предпочитай IC4WSA за тренд."
+    },
+    {
+      "series_id": "IC4WSA",
+      "name_bg": "Нови молби — 4-седмично MA",
+      "lens": [
+        "labor"
+      ],
+      "peer_group": "claims",
+      "z_score": -2.076,
+      "direction": "down",
+      "current_value": 184500.0,
+      "last_date": "2026-12-19",
+      "is_new_extreme": true,
+      "new_extreme_direction": "min",
+      "narrative_hint": "По-устойчив от weekly claims. Използва се за turning point detection в labor market."
     },
     {
       "series_id": "PPIFIS",
@@ -716,7 +716,7 @@
       "slot_a_label": "Labor tightness",
       "slot_b_label": "Inflation pressure",
       "breadth_a": 0.4,
-      "breadth_b": 0.833,
+      "breadth_b": 0.667,
       "state_raw": "both_up",
       "breadth_a_raw": 0.9,
       "breadth_b_raw": 0.667
@@ -730,10 +730,10 @@
       "slot_a_label": "Hard activity",
       "slot_b_label": "Labor market (claims inverted)",
       "breadth_a": 0.6,
-      "breadth_b": 0.667,
+      "breadth_b": 1.0,
       "state_raw": "transition",
       "breadth_a_raw": 0.4,
-      "breadth_b_raw": 0.667
+      "breadth_b_raw": 1.0
     },
     {
       "pair_id": "inflation_anchoring",
@@ -743,7 +743,7 @@
       "interpretation": "Anchored — realized hot, expectations stable. Credibility holds.",
       "slot_a_label": "Realized inflation",
       "slot_b_label": "Inflation expectations",
-      "breadth_a": 0.833,
+      "breadth_a": 0.667,
       "breadth_b": 0.333,
       "state_raw": "a_up_b_down",
       "breadth_a_raw": 0.667,
@@ -758,10 +758,10 @@
       "slot_a_label": "Credit stress",
       "slot_b_label": "Policy tightening",
       "breadth_a": 0.0,
-      "breadth_b": 0.667,
+      "breadth_b": 0.833,
       "state_raw": "a_down_b_up",
       "breadth_a_raw": 0.0,
-      "breadth_b_raw": 0.667
+      "breadth_b_raw": 0.833
     },
     {
       "pair_id": "sentiment_vs_hard_data",
@@ -771,10 +771,10 @@
       "interpretation": "Monitoring — divergence typical в political transitions.",
       "slot_a_label": "Consumer sentiment",
       "slot_b_label": "Hard activity",
-      "breadth_a": 1.0,
+      "breadth_a": 0.667,
       "breadth_b": 0.6,
       "state_raw": "transition",
-      "breadth_a_raw": 1.0,
+      "breadth_a_raw": 0.667,
       "breadth_b_raw": 0.4
     },
     {
@@ -806,15 +806,15 @@
       "direction": "insufficient"
     },
     {
-      "series_id": "HY_OAS",
-      "name_bg": "High Yield спред (HY OAS)",
+      "series_id": "IC4WSA",
+      "name_bg": "Нови молби — 4-седмично MA",
       "lens": [
-        "liquidity"
+        "labor"
       ],
       "signal_strength": "medium",
       "percentile": null,
-      "z_score": 2.216,
-      "direction": "insufficient"
+      "z_score": -2.076,
+      "direction": "down"
     },
     {
       "series_id": "PPIFIS",
@@ -868,8 +868,8 @@
       ],
       "signal_strength": "medium",
       "percentile": null,
-      "z_score": -0.45,
-      "direction": "up"
+      "z_score": -0.4,
+      "direction": "down"
     },
     {
       "series_id": "YC_10Y3M",
@@ -879,8 +879,8 @@
       ],
       "signal_strength": "medium",
       "percentile": null,
-      "z_score": 0.044,
-      "direction": "up"
+      "z_score": 0.066,
+      "direction": "down"
     }
   ]
 }
